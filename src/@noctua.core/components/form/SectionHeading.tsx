@@ -5,10 +5,10 @@ import type { ReactNode } from 'react'
  * that need their own internal layout (e.g. a table column-header row whose
  * legend icons must align to columns) can wear the same look.
  */
-export const SECTION_HEADING_BAR = 'border-l-4 border-primary-500 bg-primary-50'
+const SECTION_HEADING_BAR = 'border-l-4 border-primary-500 bg-primary-50'
 
 /** The label typography of a section header. */
-export const SECTION_HEADING_LABEL = 'text-sm font-bold uppercase tracking-wider text-primary-700'
+const SECTION_HEADING_LABEL = 'text-sm font-bold uppercase tracking-wider text-primary-700'
 
 interface SectionHeadingProps {
   /** The heading label. */

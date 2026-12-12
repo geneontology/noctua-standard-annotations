@@ -3,12 +3,6 @@ import { PHASE_CATEGORIES } from '@/features/gocam/models/cam'
 import type { GOlrResponse, TermSearchFilter } from '../models/search'
 import { getEntityUrl } from '@/@noctua.core/services/goLinker/goLinker'
 
-// Helper function to escape special characters in Golr queries
-export const escapeGOlrValue = (str: string): string => {
-  const pattern: RegExp = /([!*+\-<>=()[\]{}^~?:\\/"|])/g
-  return str.replace(pattern, '\\$1')
-}
-
 export const formatSolrQueryString = (query: string): string => {
   const alphanumericRegex = /^[a-zA-Z0-9 ]+$/
   let formattedQuery = query

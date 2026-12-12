@@ -24,6 +24,8 @@ Editor's stack and layout: Vite, Tailwind CSS v4, Redux Toolkit + RTK Query, Man
 - `LIVE=1 npx playwright test e2e/live` — read-only smoke test against barista-dev and the real GOlr (writes are aborted)
 - `LOCAL=1 LOCAL_BARISTA_TOKEN=<token> npx playwright test e2e/local` — real writes against a local Barista (`localhost:3400`, `minerva_local`) on a new scratch model per run
 - `npm run lint` / `lint:fix` — ESLint; `npm run format` — Prettier; `npm run type-check` — `tsc -p tsconfig.app.json`
+- `npm run knip` — unused files, dependencies and exports (`knip.json`). An export used only in its own file is reported: drop the `export`.
+- CI (`.github/workflows/ci.yml`, on PRs into and pushes to `main`/`dev`): OpenSpec validate, type-check, lint, Knip, unit tests and a build to `dist/`; mocked e2e; gitleaks; dependency review; an OpenSpec gate that fails a PR changing `src/` without `openspec/changes/` unless it has the `no-spec` label. `ci-passed` sums them up.
 
 Environment modes: `development`, `staging`, `production` (`.env.<mode>`, committed — no secrets). Runtime vars are `VITE_`-prefixed: `VITE_APP_ENV` (dev/beta/prod), `VITE_BASE_URL`, `VITE_OUTPUT_PATH`. Barista, Minerva and GOlr locations come from `window.global_*`, injected by the Noctua workbench host; the fallbacks in `src/@noctua.core/data/constants.ts` are for a local Barista. To build somewhere harmless, override the output: `VITE_OUTPUT_PATH=<dir> npx vite build --mode production`.
 

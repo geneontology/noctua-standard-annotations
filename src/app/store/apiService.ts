@@ -14,7 +14,7 @@ const baseQuery = fetchBaseQuery({
   },
 })
 
-export const apiService = createApi({
+const apiService = createApi({
   baseQuery,
   endpoints: () => ({}),
   reducerPath: 'apiService',

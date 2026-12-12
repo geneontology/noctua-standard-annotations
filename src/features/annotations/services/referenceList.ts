@@ -1,5 +1,5 @@
 /** A paper PubMed found for a pasted PMID. */
-export interface ReferencePaper {
+interface ReferencePaper {
   /** `PMID:<n>`. */
   id: string
   title: string

@@ -26,7 +26,7 @@ export interface ModelErrors {
   total: number
 }
 
-export const emptyModelErrors = (): ModelErrors => ({
+const emptyModelErrors = (): ModelErrors => ({
   hiddenNodes: [],
   standaloneNodes: [],
   relationNodes: [],

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
 /** A curator as Barista's `user_info_by_token` returns them. */
-export const fakeUserInfo = {
+const fakeUserInfo = {
   uri: 'https://orcid.org/0000-0000-0000-0099',
   token: 'test-barista-token',
   nickname: 'Test Curator',

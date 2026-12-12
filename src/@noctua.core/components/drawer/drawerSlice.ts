@@ -34,5 +34,3 @@ export const { setRightDrawerOpen, setRightPanelTab } = drawerSlice.actions
 
 export const selectRightDrawerOpen = (state: RootState) => state.drawer.rightDrawerOpen
 export const selectRightPanelTab = (state: RootState) => state.drawer.rightPanelTab
-
-export default drawerSlice.reducer

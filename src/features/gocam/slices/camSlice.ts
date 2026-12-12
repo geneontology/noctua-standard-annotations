@@ -121,5 +121,3 @@ export const selectModelWiths = createSelector([selectCamModel], (model): string
   }
   return Array.from(seen)
 })
-
-export default camSlice.reducer
