@@ -60,5 +60,3 @@ export const dialogSlice = createSlice({
 export const { openDialog, closeDialog } = dialogSlice.actions;
 
 export const selectDialogState = (state: { dialog: DialogState }) => state.dialog
-
-export default dialogSlice.reducer;

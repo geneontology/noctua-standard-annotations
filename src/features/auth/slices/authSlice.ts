@@ -41,20 +41,13 @@ export const authSlice = createSlice({
         state.user.group = group
       }
     },
-    logout: state => {
-      state.user = null
-      state.baristaToken = null
-    },
   },
 })
 
-export const { setUser, setBaristaToken, setUserCheckFailed, setUserGroup, logout } =
-  authSlice.actions
+export const { setUser, setBaristaToken, setUserCheckFailed, setUserGroup } = authSlice.actions
 
 export const selectAuthUser = (state: { auth: AuthState }) => state.auth.user
 export const selectBaristaToken = (state: { auth: AuthState }) => state.auth.baristaToken
 /** Whether the page knows who is logged in: no token, or Barista has answered for it. */
 export const selectAuthResolved = (state: { auth: AuthState }) =>
   !state.auth.baristaToken || state.auth.userChecked
-
-export default authSlice.reducer

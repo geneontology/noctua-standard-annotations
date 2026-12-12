@@ -29,5 +29,3 @@ export const metadataSlice = createSlice({
 });
 
 export const { setUsers, setGroups } = metadataSlice.actions;
-
-export default metadataSlice.reducer;

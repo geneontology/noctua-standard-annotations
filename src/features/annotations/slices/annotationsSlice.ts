@@ -122,5 +122,3 @@ export const selectSelectedAnnotations = createSelector(
     return annotations.filter(annotation => selected.has(annotation.uid))
   }
 )
-
-export default annotationsSlice.reducer

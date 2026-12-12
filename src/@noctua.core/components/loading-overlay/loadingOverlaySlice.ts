@@ -23,21 +23,11 @@ export const loadingOverlaySlice = createSlice({
       state.counter = Math.max(0, state.counter - 1)
       if (state.counter === 0) state.message = ''
     },
-    forceHide: state => {
-      state.counter = 0
-      state.message = ''
-    },
   },
 })
 
-export const { show, hide, forceHide } = loadingOverlaySlice.actions
+export const { show, hide } = loadingOverlaySlice.actions
 
 export const selectLoadingOverlay = (state: {
   loadingOverlay: LoadingOverlayState
 }) => state.loadingOverlay
-
-export const selectLoadingOverlayVisible = (state: {
-  loadingOverlay: LoadingOverlayState
-}) => state.loadingOverlay.counter > 0
-
-export default loadingOverlaySlice.reducer

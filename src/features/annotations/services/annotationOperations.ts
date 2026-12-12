@@ -14,7 +14,7 @@ import type { AnnotationExtension, StandardAnnotation } from '../models/annotati
 import { formatWithFrom, splitReferences } from './databaseIdentifiers'
 
 /** Evidence as written: one ECO class, its sources (references) and with/from. */
-export interface EvidenceInput {
+interface EvidenceInput {
   evidenceCodeId: string
   sources: string[]
   withFrom: string

@@ -39,7 +39,7 @@ export enum AnnotationKey {
   IN_TAXON = 'https://w3id.org/biolink/vocab/in_taxon',
 }
 
-export enum ExpressionType {
+enum ExpressionType {
   CLASS = 'class',
   COMPLEMENT = 'complement',
 }

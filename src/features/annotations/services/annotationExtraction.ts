@@ -30,14 +30,14 @@ export const isGeneProductLike = (node: GraphNode): boolean =>
   (node.rootTypes.includes(RootTypes.PROTEIN_CONTAINING_COMPLEX) && !node.id.startsWith('GO:'))
 
 /** Edges that start a standard annotation (Angular `isStartEdge`). */
-export const isStartEdge = (edge: Edge, subject: GraphNode): boolean =>
+const isStartEdge = (edge: Edge, subject: GraphNode): boolean =>
   edge.id === Relations.ENABLED_BY || (GP_SUBJECT_EDGES.has(edge.id) && isGeneProductLike(subject))
 
 /**
  * The displayed relation for the stored edges: the first config entry whose
  * fields all equal `criteria` (Angular `findEdgeByCriteria`).
  */
-export const findRelationByCriteria = (
+const findRelationByCriteria = (
   criteria: Partial<AnnotationEdgeDefinition>
 ): Entity | null => {
   for (const [relationId, definition] of Object.entries(ANNOTATION_EDGE_CONFIG)) {

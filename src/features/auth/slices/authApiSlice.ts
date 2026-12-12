@@ -5,7 +5,7 @@ import type { User, UserResponse } from "../user";
 
 const addTagTypes = ['user'] as const;
 
-export const userApi = apiService
+const userApi = apiService
   .enhanceEndpoints({
     addTagTypes,
   })

@@ -5,7 +5,7 @@ import type { Contributor, Group } from '../models/contributor'
 
 const addTagTypes = ['metadata'] as const
 
-export const noctuaDataApi = apiService
+const noctuaDataApi = apiService
   .enhanceEndpoints({
     addTagTypes,
   })

@@ -28,7 +28,7 @@ export const emptyGraphModel = (): GraphModel => ({
 export const joinSources = (sources: string[]): string =>
   [...sources].sort((a, b) => (a > b ? -1 : 1)).join('| ')
 
-export function extractEvidence(
+function extractEvidence(
   evidenceId: string,
   nodesById: Map<string, GraphNode>
 ): Evidence | undefined {

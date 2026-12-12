@@ -22,7 +22,7 @@ interface ShapeTerm {
 /** GO-CAM shapes: which edges an annotation's GO term (and its extensions) may carry. */
 export const SHAPES = shapesJson.goshapes as ShapeAssociation[]
 /** Gene product → GO term rules: which relation a GP may have to which aspect. */
-export const GP_TO_TERM_SHAPES = gpToTermJson.goshapes as ShapeAssociation[]
+const GP_TO_TERM_SHAPES = gpToTermJson.goshapes as ShapeAssociation[]
 
 const SHAPE_TERMS = new Map<string, ShapeTerm>(
   (shapeTermsJson as ShapeTerm[]).map(term => [term.id, term])
@@ -83,7 +83,7 @@ export const getPredicates = (
 }
 
 /** Object types reachable from `subjectIds`, optionally through one predicate. */
-export const getObjects = (
+const getObjects = (
   shapes: ShapeAssociation[],
   subjectIds: string[],
   predicateId?: string | null
