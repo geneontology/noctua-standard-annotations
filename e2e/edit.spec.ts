@@ -132,9 +132,11 @@ test('adds and deletes an extension', async ({ page }) => {
   await expect(target().getByTestId('cell-extensions')).toContainText('cytoplasm')
   expect(minerva.factSummaries()).toContain('GO:0006915 BFO:0000066 GO:0005737')
 
-  await target()
-    .getByRole('button', { name: /^Delete extension occurs in cytoplasm/ })
-    .click({ force: true })
+  // Hover, then a real click: a forced click skips the hit-target check, and at the
+  // viewport's edge (Linux CI) it landed on the scroll area instead of the button.
+  const extensions = target().getByTestId('cell-extensions')
+  await extensions.hover()
+  await extensions.getByRole('button', { name: /^Delete extension occurs in cytoplasm/ }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
   await expect(target().getByTestId('cell-extensions')).toHaveText('')
   expect(minerva.factSummaries()).not.toContain('GO:0006915 BFO:0000066 GO:0005737')
