@@ -23,12 +23,12 @@
 ## 5. OpenSpec checks
 
 - [x] 5.1 Add `@fission-ai/openspec` (`1.15.0`) as a devDependency and an `openspec` script, the `changes` and `openspec-change` jobs, and the validate step (design decision 9). Verify that `npx openspec validate --all --no-interactive` passes.
-- [ ] 5.2 Create the `no-spec` label in the repo. Verify with `gh label list`.
+- [x] 5.2 Create the `no-spec` label in the repo. Verify with `gh label list`.
 
 ## 6. Summary and verification
 
 - [x] 6.1 Add the `ci-passed` job, needing every other job (design decision 1).
-- [ ] 6.2 Push the branch and open the PR into `main`. Verify that every job passes and `ci-passed` is green.
+- [x] 6.2 Push the branch and open the PR into `main`. Verify that every job passes and `ci-passed` is green.
 
 ## Workflow follow-up
 
