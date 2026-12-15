@@ -155,14 +155,15 @@ describe('AnnotationForm', () => {
     )
   })
 
-  it('fills ISS evidence from the evidence menu', async () => {
+  it('fills ISS evidence from the evidence menu, emptying with/from', async () => {
     const { user } = renderForm()
+    const evidenceRow = within(screen.getByTestId('evidence-row'))
+    await user.type(evidenceRow.getByLabelText('With/From'), 'UniProtKB:P12345')
     await user.click(screen.getByRole('button', { name: 'Evidence options' }))
-    await user.click(await screen.findByRole('menuitem', { name: 'Add ISS Evidence' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'ISS' }))
     expect(screen.getByTestId('autocomplete-value-evidenceCode-0')).toHaveTextContent('ECO:0000250')
-    expect(within(screen.getByTestId('evidence-row')).getByLabelText('Reference')).toHaveValue(
-      'GO_REF:0000024'
-    )
+    expect(evidenceRow.getByLabelText('Reference')).toHaveValue('GO_REF:0000024')
+    expect(evidenceRow.getByLabelText('With/From')).toHaveValue('')
   })
 
   it('adds and removes extension and comment rows', async () => {
