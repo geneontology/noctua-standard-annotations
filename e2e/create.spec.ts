@@ -122,11 +122,11 @@ test('"Add MF Root" fills the root term and ND evidence', async ({ page }) => {
   ])
 })
 
-test('"Add ISS Evidence" fills ISS and its GO_REF', async ({ page }) => {
+test('"ISS" fills ISS and its GO_REF', async ({ page }) => {
   await openModel(page)
   const form = createForm(page)
   await form.getByRole('button', { name: 'Evidence options' }).click()
-  await page.getByRole('menuitem', { name: 'Add ISS Evidence' }).click()
+  await page.getByRole('menuitem', { name: 'ISS', exact: true }).click()
   await expect(form.getByRole('textbox', { name: 'Evidence', exact: true })).toHaveValue(
     /sequence similarity evidence/
   )

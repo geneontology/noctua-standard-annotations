@@ -183,9 +183,14 @@ const AnnotationForm: React.FC = () => {
       evidences: f.evidences.map(row => (row.uid === uid ? { ...row, ...patch } : row)),
     }))
 
+  /** ISS / ISO / IC: the evidence and its GO_REF, with an empty with/from (#101). */
   const fillEvidence = (uid: string, variant: keyof typeof EVIDENCE_AUTO_POPULATE) => {
     const { evidence, reference } = EVIDENCE_AUTO_POPULATE[variant]
-    patchEvidence(uid, { evidenceCode: termOption(evidence.id, evidence.label), reference })
+    patchEvidence(uid, {
+      evidenceCode: termOption(evidence.id, evidence.label),
+      reference,
+      withFrom: '',
+    })
   }
 
   /** "Add MF/BP/CC Root": the root term with ND evidence (Angular `_addRootTerm`). */
@@ -378,8 +383,15 @@ const AnnotationForm: React.FC = () => {
                     </ActionIcon>
                   </Menu.Target>
                   <Menu.Dropdown>
-                    <Menu.Item onClick={() => fillEvidence(row.uid, 'iss')}>
-                      Add ISS Evidence
+                    <Menu.Item onClick={() => fillEvidence(row.uid, 'iss')}>ISS</Menu.Item>
+                    <Menu.Item onClick={() => fillEvidence(row.uid, 'iso')}>ISO</Menu.Item>
+                    <Menu.Item onClick={() => fillEvidence(row.uid, 'ic')}>IC</Menu.Item>
+                    <Menu.Item
+                      onClick={() =>
+                        patchEvidence(row.uid, { evidenceCode: null, reference: '', withFrom: '' })
+                      }
+                    >
+                      Clear Values
                     </Menu.Item>
                   </Menu.Dropdown>
                 </Menu>
