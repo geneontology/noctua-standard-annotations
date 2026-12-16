@@ -1,3 +1,5 @@
+import { stripInvisible } from './databaseIdentifiers'
+
 /** A paper PubMed found for a pasted PMID. */
 interface ReferencePaper {
   /** `PMID:<n>`. */
@@ -37,7 +39,7 @@ const PMID = /^(?:PMID:)?(\d{1,9})$/i
 export const parseReferences = (text: string): ParsedReferences => {
   const pmids: string[] = []
   const invalid: string[] = []
-  const tokens = text
+  const tokens = stripInvisible(text)
     .replace(/pmid\s*:\s*/gi, 'PMID:')
     .split(/[\s,;|]+/)
     .filter(Boolean)
