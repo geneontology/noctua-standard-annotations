@@ -95,7 +95,10 @@ export const ROOT_NODES = {
 
 export type RootNodeKey = keyof typeof ROOT_NODES
 
-/** Pre-filled evidence: ND for root-term annotations, ISS for the "Add ISS Evidence" menu. */
+/**
+ * Pre-filled evidence: ND for root-term annotations; ISS, ISO and IC for the
+ * create form's evidence menu items of the same names (#101).
+ */
 export const EVIDENCE_AUTO_POPULATE = {
   nd: {
     evidence: { id: 'ECO:0000307', label: 'no biological data found used in manual assertion' },
@@ -104,6 +107,14 @@ export const EVIDENCE_AUTO_POPULATE = {
   iss: {
     evidence: { id: 'ECO:0000250', label: 'sequence similarity evidence used in manual assertion' },
     reference: 'GO_REF:0000024',
+  },
+  iso: {
+    evidence: { id: 'ECO:0000266', label: 'sequence orthology evidence used in manual assertion' },
+    reference: 'GO_REF:0000024',
+  },
+  ic: {
+    evidence: { id: 'ECO:0000305', label: 'curator inference used in manual assertion' },
+    reference: 'GO_REF:0000036',
   },
 } as const
 
